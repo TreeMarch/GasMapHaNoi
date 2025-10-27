@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+      integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.css"
+    />
+  </head>
+  <body>
+    <h1 class="text-2xl font-bold text-blue-700 mb-6"><%= title %></h1>
+    <%- include('../partials/sidebar.ejs') %>
+    
+    <div class="flex-1 ml-64">
+    <%- include("../flash-message.ejs") %>
+    <%- include("../partials/stationStats.ejs", { stats: stats }) %> 
+      <main class="p-6">
+        <table
+          id="usersTable"
+          class="table table-striped table-hover table-bordered"
+        >
+          <thead>
+            <tr>
+              <th class="p-2 border">Name</th>
+              <th class="p-2 border">Address</th>
+              <th class="p-2 border">Brand</th>
+              <th class="p-2 border">Time</th>
+              <th class="p-2 border">Status</th>
+              <th class="p-2 border">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% stations.forEach(station => { %>
+            <tr>
+              <td class="p-2 border"><%= station.name %></td>
+              <td class="p-2 border"><%= station.address %></td>
+              <td class="p-2 border"><%= station.brand %></td>
+              <td class="p-2 border"><%= station.open_hours %></td>
+              <td class="px-6 py-3">
+                  <% if (station.status === "active") { %>
+                    <span class="text-green-600 font-semibold">Hoạt động</span>
+                  <% } else if (station.status === "inactive") { %>
+                    <span class="text-yellow-600 font-semibold">Tạm ngừng</span>
+                  <% } else if (station.status === "closed") { %>
+                    <span class="text-red-600 font-semibold">Đóng cửa</span>
+                  <% } else if (station.status === "maintenance") { %>
+                    <span class="text-orange-600 font-semibold">Bảo trì</span>
+                  <% } else { %>
+                    <span class="text-gray-400">Không xác định</span>
+                  <% } %>
+                </td>
+              <td class="p-2 border text-center flex flex-row gap-4">
+                <a
+                  href="/admin/stations/detail/<%= station.id %>"
+                  class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm"
+                  ><i class="fa-solid fa-eye"></i
+                ></a>
+
+                <a
+                  href="/admin/stations/edit/<%= station.id %>"
+                  class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm"
+                  ><i class="fa-solid fa-wrench"></i
+                ></a>
+
+                <form action="/admin/stations/<%= station.id %>?_method=DELETE" 
+                    method="POST" 
+                    onsubmit="return confirm('Bạn có chắc muốn xóa trạm <%= station.name %>?')"
+                  >
+                    <button 
+                      type="submit"
+                      class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm"
+                    >
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                </form>
+
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </main>
+    </div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.js"></script>
+    <script>
+      $(document).ready(function () {
+        $("#usersTable").DataTable();
+      });
+    </script>
+  </body>
+  </body>
+</html>

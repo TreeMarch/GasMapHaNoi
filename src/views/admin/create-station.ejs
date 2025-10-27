@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+      integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Thêm trạm xăng mới</title>
+  </head>
+
+  <body class="bg-gray-100 flex">
+    <%- include("../partials/sidebar.ejs") %>
+    <div class="flex-1 ml-64">
+      <main class="p-6">
+        <div class="flex items-center gap-4 mb-6">
+          <a href="/admin/stations" class="text-blue-500 hover:text-blue-700">
+            <i class="fa-solid fa-arrow-left text-xl"></i>
+          </a>
+          <h2 class="text-2xl font-bold">Thêm trạm xăng mới</h2>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <form
+            action="/admin/stations/create"
+            method="POST"
+            class="space-y-6"
+          >
+            <!-- ================== THÔNG TIN CƠ BẢN ================== -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Tên trạm -->
+              <div>
+                <label
+                  for="name"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Tên trạm xăng <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Nhập tên trạm xăng"
+                />
+              </div>
+
+              <!-- Thương hiệu -->
+              <div>
+                <label
+                  for="brand"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Thương hiệu <span class="text-red-500">*</span>
+                </label>
+                <select
+                  id="brand"
+                  name="brand"
+                  required
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Chọn thương hiệu</option>
+                  <option value="Petrolimex">Petrolimex</option>
+                  <option value="PV Oil">PV Oil</option>
+                  <option value="Shell">Shell</option>
+                  <option value="Total">Total</option>
+                  <option value="Caltex">Caltex</option>
+                  <option value="Esso">Esso</option>
+                  <option value="Mobil">Mobil</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+
+              <!-- Địa chỉ -->
+              <div class="md:col-span-2">
+                <label
+                  for="address"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Địa chỉ <span class="text-red-500">*</span>
+                </label>
+                <textarea
+                  id="address"
+                  name="address"
+                  required
+                  rows="3"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Nhập địa chỉ chi tiết"
+                ></textarea>
+              </div>
+
+              <!-- Số điện thoại -->
+              <div>
+                <label
+                  for="phone"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Số điện thoại <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Nhập số điện thoại"
+                />
+              </div>
+
+              <!-- Trạng thái -->
+              <div>
+                <label
+                  for="status"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Trạng thái
+                </label>
+                <select
+                  id="status"
+                  name="status"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="active" selected>Hoạt động</option>
+                  <option value="inactive">Tạm ngừng</option>
+                  <option value="maintenance">Bảo trì</option>
+                  <option value="closed">Đóng cửa</option>
+                </select>
+              </div>
+
+              <!-- Kinh độ -->
+              <div>
+                <label
+                  for="station_longitude"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Kinh độ <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="station_longitude"
+                  name="station_longitude"
+                  required
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Nhập kinh độ trạm xăng: 105.8342"
+                />
+              </div>
+
+              <!-- Vĩ độ -->
+              <div>
+                <label
+                  for="station_latitude"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Vĩ độ <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="station_latitude"
+                  name="station_latitude"
+                  required
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Nhập vĩ độ trạm xăng: 21.0278"
+                />
+              </div>
+
+              <!-- Giờ mở cửa -->
+              <div>
+                <label
+                  for="open_hours"
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Giờ mở cửa
+                </label>
+                <input
+                  type="text"
+                  id="open_hours"
+                  name="open_hours"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="VD: 6:00 - 22:00"
+                />
+              </div>
+            </div>
+
+            <!-- ================== DỊCH VỤ ================== -->
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-gray-800 mb-4">Dịch vụ</h3>
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                <% if (services && services.length > 0) { %>
+                  <% services.forEach(service => { %>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="services"
+                        value="<%= service.service_id %>"
+                        class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                      />
+                      <span class="text-sm text-gray-700">
+                        <%= service.service_name %>
+                      </span>
+                    </label>
+                  <% }) %>
+                <% } else { %>
+                  <p class="text-gray-500 text-sm">Chưa có dịch vụ nào</p>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- ================== NHIÊN LIỆU ================== -->
+            <div class="mt-6">
+              <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                Loại nhiên liệu & Giá
+              </h3>
+              <div class="space-y-4">
+                <% if (fuelTypes && fuelTypes.length > 0) { %>
+                  <% fuelTypes.forEach(fuelType => { %>
+                    <div class="border rounded-lg p-4">
+                      <div class="flex items-center justify-between mb-3">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            name="fuel_types"
+                            value="<%= fuelType.fueltype_id %>"
+                            class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span class="font-medium text-gray-700">
+                            <%= fuelType.fueltype_name %>
+                          </span>
+                        </label>
+                      </div>
+
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            class="block text-sm font-medium text-gray-600 mb-1"
+                          >
+                            Giá (VND)
+                          </label>
+                          <!-- ✅ chỉnh: dùng fueltype_id để khớp controller -->
+                          <input
+                            type="number"
+                            name="fuel_price_<%= fuelType.fueltype_id %>"
+                            step="0.01"
+                            min="0"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            placeholder="Nhập giá"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            class="block text-sm font-medium text-gray-600 mb-1"
+                          >
+                            Tình trạng
+                          </label>
+                          <!-- ✅ chỉnh: dùng fuel_is_available_ + id -->
+                          <select
+                            name="fuel_is_available_<%= fuelType.fueltype_id %>"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          >
+                            <option value="true">Có sẵn</option>
+                            <option value="false">Không có</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  <% }) %>
+                <% } else { %>
+                  <p class="text-gray-500 text-sm">Chưa có loại nhiên liệu nào</p>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- ================== BUTTONS ================== -->
+            <div class="flex justify-end gap-4 pt-6 border-t">
+              <a
+                href="/admin/stations"
+                class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500"
+              >
+                Hủy
+              </a>
+              <button
+                type="submit"
+                class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <i class="fa-solid fa-plus mr-2"></i>
+                Thêm trạm xăng
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+    integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Chỉnh sửa trạm xăng</title>
+</head>
+<body class="bg-gray-100 flex">
+  <%- include("../partials/sidebar.ejs") %>
+
+  <div class="flex-1 ml-64">
+    <main class="p-6">
+      <div class="flex items-center gap-4 mb-6">
+        <a href="/admin/stations" class="text-blue-500 hover:text-blue-700">
+          <i class="fa-solid fa-arrow-left text-xl"></i>
+        </a>
+        <h2 class="text-2xl font-bold">
+          Sửa trạm xăng: <%= station.name %>
+        </h2>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <form action="/admin/stations/edit/<%= station.id %>?_method=PUT" method="POST" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Tên trạm -->
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Tên trạm xăng <span class="text-red-500">*</span></label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value="<%= station.name %>"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Thương hiệu -->
+            <div>
+              <label for="brand" class="block text-sm font-medium text-gray-700 mb-2">Thương hiệu <span class="text-red-500">*</span></label>
+              <select
+                id="brand"
+                name="brand"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">Chọn thương hiệu</option>
+                <% const brands = ['Petrolimex', 'PV Oil', 'Shell', 'Total', 'Caltex', 'Esso', 'Mobil', 'Khác']; %>
+                <% brands.forEach(b => { %>
+                  <option value="<%= b %>" <%= station.brand === b ? 'selected' : '' %>><%= b %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <!-- Địa chỉ -->
+            <div class="md:col-span-2">
+              <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Địa chỉ <span class="text-red-500">*</span></label>
+              <textarea
+                id="address"
+                name="address"
+                required
+                rows="3"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              ><%= station.address %></textarea>
+            </div>
+
+            <!-- SĐT -->
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Số điện thoại</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="<%= station.phone %>"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Trạng thái -->
+            <div>
+              <label for="status" class="block text-sm font-medium text-gray-700 mb-2">Trạng thái</label>
+              <select
+                id="status"
+                name="status"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="active" <%= station.status === 'active' ? 'selected' : '' %>>Hoạt động</option>
+                <option value="inactive" <%= station.status === 'inactive' ? 'selected' : '' %>>Tạm ngừng</option>
+                <option value="maintenance" <%= station.status === 'maintenance' ? 'selected' : '' %>>Bảo trì</option>
+                <option value="closed" <%= station.status === 'closed' ? 'selected' : '' %>>Đóng cửa</option>
+              </select>
+            </div>
+
+            <!-- Giờ mở cửa -->
+            <div>
+              <label for="open_hours" class="block text-sm font-medium text-gray-700 mb-2">Giờ mở cửa</label>
+              <input
+                type="text"
+                id="open_hours"
+                name="open_hours"
+                value="<%= station.open_hours || '' %>"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                placeholder="VD: 6:00 - 22:00"
+              />
+            </div>
+
+            <!-- Kinh độ -->
+            <div>
+              <label for="station_longitude" class="block text-sm font-medium text-gray-700 mb-2">Kinh độ</label>
+              <input
+                type="text"
+                id="station_longitude"
+                name="station_longitude"
+                value="<%= station.station_longitude %>"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Vĩ độ -->
+            <div>
+              <label for="station_latitude" class="block text-sm font-medium text-gray-700 mb-2">Vĩ độ</label>
+              <input
+                type="text"
+                id="station_latitude"
+                name="station_latitude"
+                value="<%= station.station_latitude %>"
+                required
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+
+          <!-- DỊCH VỤ -->
+        <div class="mt-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Dịch vụ</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <% if (services && services.length > 0) { %>
+            <% services.forEach(service => {
+                const isChecked = stationServices?.some(s => s.service_id === service.service_id && (s.is_active === true || s.is_active === 'true'));
+            %>
+                <label class="flex items-center space-x-2 cursor-pointer">
+                <input
+                    type="checkbox"
+                    name="services"
+                    value="<%= service.service_id %>"
+                    <%= isChecked ? 'checked' : '' %>
+                    class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                />
+                <span class="text-sm text-gray-700"><%= service.service_name %></span>
+                </label>
+            <% }) %>
+            <% } else { %>
+            <p class="text-gray-500 text-sm">Chưa có dịch vụ nào</p>
+            <% } %>
+        </div>
+        </div>
+
+        <!-- NHIÊN LIỆU -->
+        <div class="mt-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Loại nhiên liệu & Giá</h3>
+        <div class="space-y-4">
+            <% if (fuelTypes && fuelTypes.length > 0) { %>
+            <% fuelTypes.forEach(fuelType => {
+                const stationFuelType = stationFuelTypes?.find(sft => sft.fueltype_id === fuelType.fueltype_id);
+            %>
+                <div class="border rounded-lg p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                    <input
+                        type="checkbox"
+                        name="fuel_types"
+                        value="<%= fuelType.fueltype_id %>"
+                        <%= stationFuelType ? 'checked' : '' %>
+                        class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    />
+                    <span class="font-medium text-gray-700"><%= fuelType.fueltype_name %></span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Giá -->
+                    <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Giá (VND)</label>
+                    <input
+                        type="number"
+                        name="fuel_price_<%= fuelType.fueltype_id %>"
+                        value="<%= stationFuelType ? stationFuelType.price : '' %>"
+                        step="0.01"
+                        min="0"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                        placeholder="Nhập giá"
+                    />
+                    </div>
+
+                    <!-- Tình trạng -->
+                    <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Tình trạng</label>
+                    <select
+                        name="fuel_is_available_<%= fuelType.fueltype_id %>"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                    >
+                        <option value="true" <%= stationFuelType && (stationFuelType.is_available === true || stationFuelType.is_available === 'true') ? 'selected' : '' %>>
+                        Có sẵn
+                        </option>
+                        <option value="false" <%= stationFuelType && (stationFuelType.is_available === false || stationFuelType.is_available === 'false') ? 'selected' : '' %>>
+                        Không có
+                        </option>
+                    </select>
+                    </div>
+                </div>
+                </div>
+            <% }) %>
+            <% } else { %>
+            <p class="text-gray-500 text-sm">Chưa có loại nhiên liệu nào</p>
+            <% } %>
+        </div>
+        </div>
+          <!-- BUTTON -->
+          <div class="flex justify-end gap-4 pt-6 border-t">
+            <a href="/admin/stations" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50">Hủy</a>
+            <button type="submit" class="px-6 py-2 bg-green-500 text-white rounded-md hover:bg-green-600">
+              <i class="fa-solid fa-save mr-2"></i>
+              Cập nhật
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

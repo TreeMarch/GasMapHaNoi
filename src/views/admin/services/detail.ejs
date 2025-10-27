@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="/img/Logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+      integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Chi tiết dịch vụ - <%= service.service_name %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex">
+    <%- include("../../partials/sidebar.ejs") %>
+    <div class="flex-1 ml-64">
+      <main class="p-6">
+        <div class="flex items-center gap-4 mb-6">
+          <a href="/admin/services/create" class="text-blue-500 hover:text-blue-700">
+            <i class="fa-solid fa-arrow-left text-xl"></i>
+          </a>
+          <h2 class="text-2xl font-bold">Chi tiết dịch vụ</h2>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-gray-800">
+                <%= service.service_name %>
+              </h3>
+              <p class="text-gray-600">ID: #<%= service.service_id %></p>
+            </div>
+            <div class="text-6xl text-blue-600">
+              <i class="<%= service.icon %>"></i>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Mô tả -->
+            <div>
+              <label class="block text-sm font-medium text-gray-600">
+                Mô tả
+              </label>
+              <p class="text-gray-800 mt-1">
+                <%= service.description || 'Chưa có mô tả' %>
+              </p>
+            </div>
+
+            <!-- Ngày tạo -->
+            <div>
+              <label class="block text-sm font-medium text-gray-600">
+                Ngày tạo
+              </label>
+              <p class="text-gray-800 mt-1">
+                <i class="fa-solid fa-calendar mr-1"></i>
+                <%= new Date(service.created_at).toLocaleDateString('vi-VN') %>
+              </p>
+            </div>
+
+            <!-- Cập nhật lần cuối -->
+            <div>
+              <label class="block text-sm font-medium text-gray-600">
+                Cập nhật lần cuối
+              </label>
+              <p class="text-gray-800 mt-1">
+                <i class="fa-solid fa-clock mr-1"></i>
+                <%= new Date(service.updated_at).toLocaleDateString('vi-VN') %>
+              </p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-8 pt-6 border-t flex">
+            <div class="flex gap-2">
+              <a
+                href="/admin/services/edit/<%= service.service_id %>"
+                class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <i class="fa-solid fa-edit mr-2"></i>
+                Sửa dịch vụ
+              </a>
+
+              <form
+                onsubmit="return confirmDelete()"
+                action="/admin/services/<%= service.service_id %>?_method=DELETE"
+                method="POST"
+                style="display: inline"
+              >
+                <button
+                  type="submit"
+                  class="px-6 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+                >
+                  <i class="fa-solid fa-trash mr-2"></i>
+                  Xóa dịch vụ
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function confirmDelete() {
+        return confirm(
+          "Bạn chắc chắn muốn xóa dịch vụ này? Hành động này không thể hoàn tác."
+        );
+      }
+    </script>
+  </body>
+</html>

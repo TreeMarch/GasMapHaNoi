@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="/img/Logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+      integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>Chi tiết trạm xăng - <%= station.name %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex">
+    <%- include("../partials/sidebar.ejs") %>
+    <div class="flex-1 ml-64">
+      <main class="p-6">
+        <div class="flex items-center gap-4 mb-6">
+          <a href="/admin/stations" class="text-blue-500 hover:text-blue-700">
+            <i class="fa-solid fa-arrow-left text-xl"></i>
+          </a>
+          <h2 class="text-2xl font-bold">Chi tiết trạm xăng</h2>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-gray-800">
+                <%= station.name %>
+              </h3>
+              <p class="text-gray-600">ID: #<%= station.id %></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Thông tin cơ bản -->
+            <div class="space-y-4">
+              <h4 class="text-lg font-semibold text-gray-800 border-b pb-2">
+                Thông tin cơ bản
+              </h4>
+
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Tên trạm xăng</label
+                  >
+                  <p class="text-gray-800"><%= station.name %></p>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Thương hiệu</label
+                  >
+                  <p class="text-gray-800 font-semibold">
+                    <%= station.brand %>
+                  </p>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Địa chỉ</label
+                  >
+                  <p class="text-gray-800"><%= station.address %></p>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Số điện thoại</label
+                  >
+                  <p class="text-gray-800">
+                    <a
+                      href="tel:<%= station.phone %>"
+                      class="text-blue-500 hover:underline"
+                    >
+                      <i class="fa-solid fa-phone mr-1"></i>
+                      <%= station.phone %>
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thông tin hoạt động -->
+            <div class="space-y-4">
+              <h4 class="text-lg font-semibold text-gray-800 border-b pb-2">
+                Thông tin hoạt động
+              </h4>
+
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Trạng thái</label
+                  >
+                  <span
+                    class="inline-block px-3 py-1 rounded-full text-sm font-medium <%= getStatusClass(station.status) %>"
+                  >
+                    <%= station.status %>
+                  </span>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Giờ mở cửa</label
+                  >
+                  <p class="text-gray-800">
+                    <% if (station.open_hours) { %>
+                    <i class="fa-solid fa-clock mr-1"></i>
+                    <%= station.open_hours %> <% } else { %>
+                    <span class="text-gray-400">Chưa cập nhật</span>
+                    <% } %>
+                  </p>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Ngày tạo</label
+                  >
+                  <p class="text-gray-800">
+                    <i class="fa-solid fa-calendar mr-1"></i>
+                    <%= new Date(station.created_at).toLocaleDateString('vi-VN')
+                    %>
+                  </p>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-600"
+                    >Cập nhật lần cuối</label
+                  >
+                  <p class="text-gray-800">
+                    <i class="fa-solid fa-clock mr-1"></i>
+                    <%= new Date(station.updated_at).toLocaleDateString('vi-VN')
+                    %>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dịch vụ -->
+          <div class="mt-6 pt-6 border-t">
+            <h4 class="text-lg font-semibold text-gray-800 mb-4">Dịch vụ</h4>
+            <div>
+              <% if (stationServices && stationServices.length > 0) { %>
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                <% stationServices.forEach(service => { %>
+                <div
+                  class="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-lg"
+                >
+                  <span class="text-sm text-gray-700"><%= service.service_name %></span>
+                </div>
+                <% }); %>
+              </div>
+              <% } else { %>
+              <span class="text-gray-400">Chưa có dịch vụ nào</span>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Loại nhiên liệu -->
+          <div class="mt-6 pt-6 border-t">
+            <h4 class="text-lg font-semibold text-gray-800 mb-4">
+              Loại nhiên liệu & Giá
+            </h4>
+            <div>
+              <% if (stationFuelTypes && stationFuelTypes.length > 0) { %>
+              <div class="space-y-3">
+                <% stationFuelTypes.forEach(fuelType => { %>
+                <div class="border rounded-lg p-4 bg-gray-50">
+                  <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                      <span class="font-medium text-gray-700"
+                        ><%= fuelType.fueltype_name %></span
+                      >
+                      <span class="text-sm text-gray-500"
+                        >(<%= fuelType.description %>)</span
+                      >
+                    </div>
+                    <div class="text-right">
+                      <% if (fuelType.price) { %>
+                      <div class="text-lg font-bold text-green-600">
+                        <%= new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(fuelType.price) %> VND
+                      </div>
+                      <% } else { %>
+                      <div class="text-gray-400">Chưa cập nhật giá</div>
+                      <% } %>
+                      <div class="text-sm">
+                    <% 
+                        let availabilityClass = 'text-gray-500';
+                        let availabilityText = 'Chưa cập nhật';
+
+                        if (fuelType.is_available === true) {
+                        availabilityClass = 'text-green-600';
+                        availabilityText = 'Có sẵn';
+                        } else if (fuelType.is_available === false) {
+                        availabilityClass = 'text-red-600';
+                        availabilityText = 'Không có';
+                        }
+                    %>
+                    
+                    <span class="<%= availabilityClass %>"><%= availabilityText %></span>
+                    </div>
+
+                    </div>
+                  </div>
+                </div>
+                <% }); %>
+              </div>
+              <% } else { %>
+              <span class="text-gray-400">Chưa có loại nhiên liệu nào</span>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Vị trí -->
+          <!-- <div class="mt-6 pt-6 border-t">
+            <h4 class="text-lg font-semibold text-gray-800 mb-4">Vị trí</h4>
+            <div>
+              <% if (station.location) { %>
+              <p class="text-gray-800"><%= station.location %></p>
+              <div class="mt-4">
+                <a
+                  href="https://www.google.com/maps?q=<%= station.location %>"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 text-blue-500 hover:text-blue-700"
+                >
+                  <i class="fa-solid fa-map-location-dot"></i>
+                  Xem trên Google Maps
+                </a>
+              </div>
+              <% } else { %>
+              <span class="text-gray-400">Chưa cập nhật</span>
+              <% } %>
+            </div>
+          </div> -->
+
+          <!-- Actions -->
+          <div class="mt-8 pt-6 border-t flex">
+            <div class="flex gap-2">
+              <a
+                href="/admin/stations/edit/<%= station.id %>"
+                class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <i class="fa-solid fa-wrench mr-2"></i>
+                Sửa thông tin
+              </a>
+
+              <form
+                onsubmit="return confirmDelete()"
+                action="/stations/delete/<%= station.id %>?_method=DELETE"
+                method="POST"
+                style="display: inline"
+              >
+                <button
+                  type="submit"
+                  class="px-6 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+                >
+                  <i class="fa-solid fa-trash mr-2"></i>
+                  Xóa trạm xăng
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function confirmDelete() {
+        return confirm(
+          "Bạn chắc chắn muốn xóa trạm xăng này? Hành động này không thể hoàn tác."
+        );
+      }
+    </script>
+  </body>
+</html>
