@@ -9,7 +9,7 @@ function isAdmin(req, res, next) {
     return next();
   }
   req.flash("error", "Bạn không có quyền truy cập khu vực này!");
-  return res.redirect("/");
+  return res.redirect("/map");
 }
 
 module.exports = { isAuthenticated, isAdmin };

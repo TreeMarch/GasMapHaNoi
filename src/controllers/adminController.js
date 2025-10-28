@@ -193,7 +193,7 @@ const adminController = {
 
     const {name,address,phone,brand,status,open_hours,station_longitude,station_latitude,} = req.body;
 
-    // 1️⃣ Cập nhật bảng gasstations
+    // Cập nhật bảng gasstations
     const updatedStation = await stationModel.updateStation(id, {
       name,
       address,
@@ -207,11 +207,11 @@ const adminController = {
 
     console.log(" Đã cập nhật trạm:", updatedStation.station_id);
 
-    // 2️⃣ Xóa dữ liệu cũ trong 2 bảng trung gian
+    // Xóa dữ liệu cũ trong 2 bảng trung gian
     await stationModel.deleteStationFuelTypes(id);
     await stationModel.deleteStationServices(id);
 
-    // 3️⃣ Ghi lại fueltypes mới
+    // Ghi lại fueltypes mới
     const fuelData = [];
     const fuelTypes = Object.keys(req.body)
       .filter(key => key.startsWith("fuel_price_"))
@@ -236,7 +236,7 @@ const adminController = {
       console.log(" Đã cập nhật fuel types cho trạm");
     }
 
-    // 4️⃣ Ghi lại services mới
+    // Ghi lại services mới
     let serviceIds = [];
     if (req.body.services) {
       serviceIds = Array.isArray(req.body.services)
@@ -554,8 +554,6 @@ const adminController = {
   },
 
 };
-
-  
 
 
 

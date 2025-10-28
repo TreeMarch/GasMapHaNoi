@@ -4,9 +4,9 @@ const flash = require("connect-flash");
 const session = require("express-session");
 const methodOverride = require("method-override");
 const bodyParser = require("body-parser");
-
 const routes = require("./routes"); // Import index.js trong folder routes
-const { getStatusClass } = require("./helpers/statusHelper"); // Helper custom (nếu có)
+
+const { getStatusClass } = require("./helpers/statusHelper"); 
 
 const app = express();
 
@@ -38,7 +38,7 @@ app.use(
     secret: "cmdDante", // Đổi thành biến môi trường trong file .env sau này
     resave: false,
     saveUninitialized: true,
-    cookie: { secure: false }, // Đặt true nếu dùng HTTPS
+    cookie: { maxAge: 1000 * 60 * 60 },
   })
 );
 

@@ -1,5 +1,20 @@
 const { pool } = require("../config/db.js");
 
+// Lấy user theo email
+async function getUserByEmail(email) {
+  const result = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
+  return result.rows[0];
+}
+
+// Tạo mới user
+async function createUser(username, email, hashedPassword, role = "user") {
+  await pool.query(
+    `INSERT INTO users (username, email, password, role)
+     VALUES ($1, $2, $3, $4)`,
+    [username, email, hashedPassword, role]
+  );
+}
+
 async function getAllUsers() {
   try {
     const result = await pool.query(
@@ -40,4 +55,6 @@ module.exports = {
   getUserById,
   updateUser,
   deleteUser,
+  getUserByEmail,
+  createUser,
 };

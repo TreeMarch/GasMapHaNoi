@@ -4,6 +4,8 @@ const userController = require("../controllers/userController");
 
 // Trang chủ người dùng
 router.get("/map", userController.showMap);
+
+// API TRẠM XĂNG
 router.get("/api/stations", userController.getStations);
 // Tra cứu trạm xăng
 router.get("/api/stations/search", userController.searchStations);

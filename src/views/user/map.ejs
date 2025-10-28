@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/img/google-maps.png" type="image/x-icon">
     <title>Tra cứu cây xăng</title>
     <link
       rel="stylesheet"
@@ -32,11 +33,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      #map {
-        height: 100vh;
-        width: 100%;
-      }
-
       .search-container {
         position: absolute;
         top: 45px;
@@ -136,28 +132,75 @@
     </style>
   </head>
   <body>
-    <button id="toggleSearchButton">Tìm kiếm</button>
-    <div class="search-container">
-    <div class="flex flex-row gap-4">
-      <button id="nearestButton" class="btn btn-success">Tìm trạm gần nhất</button>
-      <button id="resetNearestButton" class="btn btn-danger" style="display:none;">Tắt tìm gần nhất</button>
+    <div id="gmaps-search" class="absolute top-3 left-1/2 -translate-x-1/2 z-[1000] w-[min(600px,calc(100%-1rem))] select-none"
+  >
+    <div
+      class="flex items-center justify-between gap-2 rounded-full bg-white/90 backdrop-blur shadow-lg ring-1 ring-black/5 px-3 py-2"
+    >
+      <button
+        id="nearestButton"
+        type="button"
+        class="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white transition"
+        title="Tìm trạm gần nhất"
+      >
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <span class="hidden sm:inline">Gần nhất</span>
+      </button>
+
+      <button
+        id="toggleFilters"
+        type="button"
+        class="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 transition"
+        title="Bộ lọc"
+      >
+        <i class="fa-solid fa-sliders"></i>
+        <span class="hidden sm:inline">Bộ lọc</span>
+      </button>
+
+      <button
+        form="searchForm"
+        type="submit"
+        class="text-sm px-4 py-1.5 rounded-full bg-[#1a73e8] text-white hover:bg-[#1765c1] transition"
+        title="Tìm kiếm"
+      >
+        <i class="fas fa-search"></i>
+        <span class="hidden sm:inline">Tìm kiếm</span>
+      </button>
     </div>
-      <form id="searchForm" class="mb-4">
-        <div class="form-row">
-          <div class="form-group col-md-6">
-            <label for="brand">Chọn hãng</label>
-            <select id="brand" name="brand" class="form-control">
-              <option value="">Chọn hãng</option>
+
+    <div
+      id="filtersPanel"
+      class="mt-2 rounded-2xl bg-white/95 backdrop-blur shadow-xl ring-1 ring-black/5 overflow-hidden transition-all duration-300 max-h-0 opacity-0 scale-[0.98] origin-top"
+    >
+      <form id="searchForm" class="p-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="brand" class="block text-xs font-medium text-gray-600 mb-1">Chọn hãng</label>
+            <select
+              id="brand"
+              name="brand"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+            >
+              <option value="">Tất cả hãng</option>
               <option value="Petrolimex">Petrolimex</option>
               <option value="PVOIL">PVOIL</option>
               <option value="MIPEC">MIPEC</option>
               <option value="HFC">HFC</option>
             </select>
           </div>
-          <div class="form-group col-md-6">
-            <label for="fueltype_name">Chọn loại xăng</label>
-            <select id="fueltype_name" name="fueltype_name" class="form-control">
-              <option value="">Chọn loại xăng</option>
+
+          <div>
+            <label
+              for="fueltype_name"
+              class="block text-xs font-medium text-gray-600 mb-1"
+              >Loại nhiên liệu</label
+            >
+            <select
+              id="fueltype_name"
+              name="fueltype_name"
+              class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+            >
+              <option value="">Tất cả loại</option>
               <option value="Xăng RON 95-V">Xăng RON 95-V</option>
               <option value="Xăng RON 95-III">Xăng RON 95-III</option>
               <option value="Xăng E5 RON 92-II">Xăng E5 RON 92-II</option>
@@ -165,22 +208,58 @@
               <option value="DO 0,05S-II">DO 0,05S-II</option>
             </select>
           </div>
+
+          <div>
+            <label
+              for="radius"
+              class="block text-xs font-medium text-gray-600 mb-1"
+              >Bán kính (km)</label
+            >
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="radius"
+                name="radius"
+                min="1"
+                placeholder="Ví dụ: 3"
+                class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:outline-none focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/20"
+              />
+              <button
+                id="filterButton"
+                type="button"
+                class="shrink-0 whitespace-nowrap rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm px-3 py-2 transition"
+              >
+                Quét
+              </button>
+            </div>
+          </div>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Tìm kiếm</button>
-        <div class="form-row d-flex align-items-center">
-          <div class="form-group col-md-6">
-            <label for="radius">Chọn bán kính (km)</label>
-            <input type="number" id="radius" name="radius" class="form-control" min="1" placeholder="Nhập bán kính (km)"/>
+        <div class="mt-3 flex items-center justify-between">
+          <div class="text-[11px] text-gray-500">
+            Gợi ý: chọn hãng, loại nhiên liệu và bán kính để lọc kết quả.
           </div>
-          <div class="form-group col-md-6 d-flex justify-content-end">
-            <button id="filterButton" class="btn btn-primary mt-4">Quét trong phạm vi</button>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              id="clearFilters"
+              class="text-sm px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 transition"
+            >
+              Xoá lọc
+            </button>
+            <button
+              type="submit"
+              class="text-sm px-4 py-1.5 rounded-lg bg-[#1a73e8] text-white hover:bg-[#1765c1] transition"
+            >
+              Áp dụng
+            </button>
           </div>
         </div>
       </form>
     </div>
+  </div>
 
-    <div id="map"></div>
+    <div id="map" class="h-screen w-full"></div>
     <div id="stationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-[9999]">
       <div class="bg-white rounded-xl shadow-2xl w-[90%] md:w-[600px] max-h-[80vh] overflow-y-auto p-6 relative animate-fade-in">
         <button
@@ -193,6 +272,7 @@
       </div>
     </div>
     <button id="exitRouteButton" class="btn btn-danger">Thoát Chỉ Đường</button>
+    <button id="resetNearestButton" class="btn btn-danger" style="display:none;">Tắt tìm gần nhất</button>
     <button id="resetScanButton" class="btn btn-warning">Tắt Quét</button>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -201,17 +281,24 @@
     <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
 
     <script>
-      const toggleSearchButton = document.getElementById("toggleSearchButton");
-      const searchContainer = document.querySelector(".search-container");
+    const toggleFilters = document.getElementById("toggleFilters");
+    const filtersPanel = document.getElementById("filtersPanel");
 
-      toggleSearchButton.addEventListener("click", () => {
-        searchContainer.classList.toggle("active");
-        if (searchContainer.classList.contains("active")) {
-          toggleSearchButton.innerHTML = "Tìm kiếm";
-        } else {
-          toggleSearchButton.innerHTML = "Tìm kiếm";
-        }
-      });
+    toggleFilters.addEventListener("click", () => {
+      const isClosed = filtersPanel.classList.contains("max-h-0");
+      filtersPanel.classList.toggle("max-h-0", !isClosed);
+      filtersPanel.classList.toggle("opacity-0", !isClosed);
+      filtersPanel.classList.toggle("scale-[0.98]", !isClosed);
+      filtersPanel.classList.toggle("max-h-[600px]", isClosed);
+      filtersPanel.classList.toggle("opacity-100", isClosed);
+      filtersPanel.classList.toggle("scale-100", isClosed);
+    });
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      document.getElementById("brand").value = "";
+      document.getElementById("fueltype_name").value = "";
+      document.getElementById("radius").value = "";
+    });
 
     const map = L.map("map").setView([21.0285, 105.8542], 12); // Hà Nội mặc định
 
@@ -256,14 +343,14 @@
 
     // Khi bản đồ sẵn sàng thì mới bắt đầu định vị
     map.whenReady(() => {
-      // Gọi locate() với timeout và độ chính xác cao
-      map.locate({
-        setView: false,           // không tự động zoom
-        enableHighAccuracy: true, // dùng GPS nếu có
-        timeout: 15000,           // tăng thời gian chờ lên 15s
-        maximumAge: 0,            // không dùng vị trí cũ
-      });
+    map.locate({
+      setView: true,          // tự động zoom đến vị trí hiện tại
+      flyTo: true,            // hiệu ứng mượt
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0,
     });
+  });
 
   // Khi định vị thành công
   map.on("locationfound", (e) => {
@@ -510,9 +597,7 @@
       // Chức năng tìm kiếm
       const searchForm = document.getElementById("searchForm");
 
-  searchForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
+  searchForm.addEventListener("submit", async (e) => { e.preventDefault();
     const brand = document.getElementById("brand").value;
     const fueltype_name = document.getElementById("fueltype_name").value;
 
@@ -671,7 +756,7 @@
           //   map.removeLayer(userMarker);
           //   userMarker = null;
           // }
-          // 🟢 Xóa marker của kết quả quét và khôi phục danh sách ban đầu
+          //  Xóa marker của kết quả quét và khôi phục danh sách ban đầu
           // markerCluster.clearLayers();
           // initialMarkers.forEach((marker) => markerCluster.addLayer(marker));
           map.addLayer(markerCluster);
@@ -733,28 +818,28 @@
 
           map.setView([nearest.station_latitude, nearest.station_longitude], 15);
 
-          // 🟢 Hiển thị nút "Tắt tìm gần nhất"
+          // Hiển thị nút "Tắt tìm gần nhất"
           document.getElementById("resetNearestButton").style.display = "block";
 
         } catch (error) {
           console.error("Lỗi khi tìm trạm gần nhất:", error);
-          alert("Lỗi khi tìm trạm gần nhất!");
+          // alert("Lỗi khi tìm trạm gần nhất!");
         }
       });
 
-      // ❌ Nút tắt tìm gần nhất
+      //  Nút tắt tìm gần nhất
       document.getElementById("resetNearestButton").addEventListener("click", () => {
         if (nearestMarker) {
           map.removeLayer(nearestMarker);
           nearestMarker = null;
         }
 
-        // 🟢 Khôi phục các marker ban đầu
+        //  Khôi phục các marker ban đầu
         markerCluster.clearLayers();
         initialMarkers.forEach(marker => markerCluster.addLayer(marker));
         map.addLayer(markerCluster);
 
-        // 🟢 Ẩn nút "Tắt tìm gần nhất"
+        //  Ẩn nút "Tắt tìm gần nhất"
         document.getElementById("resetNearestButton").style.display = "none";
       });
 

@@ -2,7 +2,6 @@ const { data } = require("autoprefixer");
 const mapModel = require("../models/mapModel")
 
 const userController = {
-   // Route hiển thị giao diện bản đồ
   async showMap(req, res) {
     try {
       res.render("user/map"); 

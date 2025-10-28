@@ -1,13 +1,11 @@
 const express = require("express");
 const router = express.Router();
 const adminController = require("../controllers/adminController");
-const { isAdmin } = require("../middleware/authMiddleware");
+const { isAuthenticated, isAdmin } = require("../middleware/authMiddleware");
 
-// Tất cả route trong /admin phải qua middleware isAdmin
-// router.use(isAdmin);
+// 🔐 Tất cả route trong /admin đều yêu cầu đăng nhập & quyền admin
+router.use(isAuthenticated, isAdmin);
 
-// Trang dashboard
-// router.get("/", adminController.renderDashboard);
 
 // Quản lý trạm xăng
 router.get("/stations", adminController.listStations);
@@ -39,17 +37,11 @@ router.put("/services/edit/:service_id",adminController.updateService);
 router.delete("/services/:service_id",adminController.deleteService);
 // ================================================================
 
-// Trang danh sách người dùng
+// danh sách người dùng
 router.get("/users", adminController.listUsers);
-// Xem chi tiết
 router.get("/users/:id", adminController.viewUser);
-// Form chỉnh sửa
 router.get("/users/:id/edit", adminController.editUserForm);
-// Cập nhật
 router.put("/users/:id", adminController.updateUser);
 router.delete("/users/:id", adminController.deleteUser);
-///Xăng Minh Đức
-
-
 
 module.exports = router;
