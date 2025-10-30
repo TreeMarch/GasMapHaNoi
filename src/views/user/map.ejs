@@ -147,6 +147,8 @@
         <span class="hidden sm:inline">Gần nhất</span>
       </button>
 
+      <span class="text-blue-500 font-bold">GasMapHaNoi</span>
+
       <button
         id="toggleFilters"
         type="button"
@@ -157,15 +159,11 @@
         <span class="hidden sm:inline">Bộ lọc</span>
       </button>
 
-      <button
-        form="searchForm"
-        type="submit"
-        class="text-sm px-4 py-1.5 rounded-full bg-[#1a73e8] text-white hover:bg-[#1765c1] transition"
-        title="Tìm kiếm"
-      >
-        <i class="fas fa-search"></i>
-        <span class="hidden sm:inline">Tìm kiếm</span>
-      </button>
+      <% if (user && user.role === 'admin') { %>
+        <a href="/admin/stations" title="Admin" class="text-sm px-4 py-1.5 rounded-full bg-[#1a73e8] text-white hover:bg-[#1765c1] transition">
+          <i class="fa-solid fa-user-tie"></i>
+        </a>
+      <% } %>
     </div>
 
     <div
@@ -244,14 +242,16 @@
               type="button"
               id="clearFilters"
               class="text-sm px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 transition"
+              title="xóa lọc"
             >
-              Xoá lọc
+              <i class="fa-solid fa-eraser"></i>
             </button>
             <button
               type="submit"
               class="text-sm px-4 py-1.5 rounded-lg bg-[#1a73e8] text-white hover:bg-[#1765c1] transition"
+              title="tìm kiếm"
             >
-              Áp dụng
+              <i class="fas fa-search"></i>
             </button>
           </div>
         </div>
@@ -298,6 +298,10 @@
       document.getElementById("brand").value = "";
       document.getElementById("fueltype_name").value = "";
       document.getElementById("radius").value = "";
+
+      if(!brand ||!fueltype_name ||!radius ){
+        loadInitialStations();
+      }
     });
 
     const map = L.map("map").setView([21.0285, 105.8542], 12); // Hà Nội mặc định
@@ -442,6 +446,11 @@
 
       loadInitialStations();
 
+      document.getElementById("clearFilters").addEventListener("click", () => {
+        document.getElementById("searchForm").reset();
+          loadInitialStations();
+      });
+
       // ========================================================
       function getDirections(station_latitude, station_longitude) {
         if (!userLocation) {
@@ -519,13 +528,16 @@
                               maximumFractionDigits: 3
                             }).format(f.price) + " VND"
                           : "N/A"} 
-                        (${f.is_available})
+                          -
+                        <span class="${f.is_available ? "text-green-600 uppercase font-bold" : "text-red-600 uppercase font-bold"} px-2 font-bold ">
+                          ${f.is_available ? "Có sẵn" : "Không có"}
+                        </span>
                       </li>
                     `).join("")
                   : "<li class='ml-5 text-gray-500'>Không có</li>";
 
                 // Nội dung modal
-                const modalHTML = `
+                const modalDetai = `
                   <div class="text-gray-700 text-[15px]">
                     <h2 class="text-2xl font-semibold text-blue-700 mb-2 flex items-center">
                       <i class="fa-solid fa-gas-pump mr-2 text-blue-500"></i> ${s.station_name}
@@ -537,7 +549,7 @@
                     <p class="mb-3">
                       <i class="fa-solid fa-circle-info text-gray-500 mr-1"></i>
                       <strong>Trạng thái:</strong>
-                      <span class="${s.status === "active" ? "text-green-600" : "text-red-600"}">${s.status}</span>
+                      <span class="${s.status === "active" ? "text-green-600 uppercase font-bold" : "text-red-600 uppercase font-bold"}">${s.status}</span>
                     </p>
 
                     <hr class="my-3 border-gray-300">
@@ -570,7 +582,7 @@
                 // Hiển thị modal
                 const modal = document.getElementById("stationModal");
                 const modalContent = document.getElementById("modalContent");
-                modalContent.innerHTML = modalHTML;
+                modalContent.innerHTML = modalDetai;
                 modal.classList.remove("hidden");
                 modal.classList.add("flex");
 

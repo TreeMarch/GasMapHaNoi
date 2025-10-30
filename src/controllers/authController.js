@@ -118,7 +118,6 @@ const authController = {
         }
 
         res.clearCookie("connect.sid");
-        req.flash("success", "Đăng xuất thành công!");
         return res.redirect("/login");
       });
     } catch (error) {

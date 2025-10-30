@@ -1,10 +1,11 @@
-const { data } = require("autoprefixer");
 const mapModel = require("../models/mapModel")
 
 const userController = {
   async showMap(req, res) {
     try {
-      res.render("user/map"); 
+      res.render("user/map",{
+        user: req.session.user || null,
+      }); 
     } catch (error) {
       console.error("Lỗi khi hiển thị bản đồ:", error);
       res.status(500).send("Không thể hiển thị bản đồ.");

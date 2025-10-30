@@ -35,10 +35,15 @@ app.set("view engine", "ejs");
 // ==============================
 app.use(
   session({
-    secret: "cmdDante", // Đổi thành biến môi trường trong file .env sau này
+    secret: "cmdDante",
     resave: false,
     saveUninitialized: true,
-    cookie: { maxAge: 1000 * 60 * 60 },
+    cookie: {
+      httpOnly: true,          // chỉ server đọc được, tránh XSS
+      secure: false,           // nếu chạy HTTP local thì phải để false (nếu HTTPS thì true)
+      sameSite: "lax",         // cookie gửi lại khi reload trang
+      maxAge: 1000 * 60 * 60,  // 1 tiếng
+    },
   })
 );
 

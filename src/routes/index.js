@@ -5,7 +5,6 @@ const authRoutes = require("./authRoutes");
 const userRoutes = require("./userRoutes");
 const adminRoutes = require("./adminRoutes");
 
-// 👉 Khi vào trang gốc "/", tự động chuyển sang /map
 router.get("/", (req, res) => {
   return res.redirect("/map");
 });

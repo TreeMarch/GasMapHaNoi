@@ -26,12 +26,12 @@
     <%- include('../partials/sidebar.ejs') %>
     
     <div class="flex-1 ml-64">
-    <%- include("../flash-message.ejs") %>
-    <%- include("../partials/stationStats.ejs", { stats: stats }) %> 
+      <%- include("../partials/stationStats.ejs", { stats: stats }) %> 
       <main class="p-6">
+        <%- include("../flash-message.ejs") %>
         <table
           id="usersTable"
-          class="table table-striped table-hover table-bordered"
+          class="table table-hover table-bordered"
         >
           <thead>
             <tr>
@@ -46,24 +46,24 @@
           <tbody>
             <% stations.forEach(station => { %>
             <tr>
-              <td class="p-2 border"><%= station.name %></td>
-              <td class="p-2 border"><%= station.address %></td>
-              <td class="p-2 border"><%= station.brand %></td>
-              <td class="p-2 border"><%= station.open_hours %></td>
+              <td class="px-6 py-3 border"><%= station.name %></td>
+              <td class="px-6 py-3 border"><%= station.address %></td>
+              <td class="px-6 py-3 border"><%= station.brand %></td>
+              <td class="px-6 py-3 border"><%= station.open_hours %></td>
               <td class="px-6 py-3">
                   <% if (station.status === "active") { %>
                     <span class="text-green-600 font-semibold">Hoạt động</span>
                   <% } else if (station.status === "inactive") { %>
-                    <span class="text-yellow-600 font-semibold">Tạm ngừng</span>
+                    <span class="text-yellow-600 font-semibold text-sm">Tạm ngừng</span>
                   <% } else if (station.status === "closed") { %>
                     <span class="text-red-600 font-semibold">Đóng cửa</span>
                   <% } else if (station.status === "maintenance") { %>
                     <span class="text-orange-600 font-semibold">Bảo trì</span>
                   <% } else { %>
-                    <span class="text-gray-400">Không xác định</span>
+                    <span class="text-gray-400 text-sm">Không xác định</span>
                   <% } %>
                 </td>
-              <td class="p-2 border text-center flex flex-row gap-4">
+              <td class="px-6 py-3 text-center flex flex-row gap-4">
                 <a
                   href="/admin/stations/detail/<%= station.id %>"
                   class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm"
